@@ -36,8 +36,8 @@ public class ExchangeRateClient {
     );
 
     ExchangeRate exchangeRate = new ExchangeRate();
-    exchangeRate.setToCurrency(from);
-    exchangeRate.setFromCurrency(to);
+    exchangeRate.setToCurrency(to);
+    exchangeRate.setFromCurrency(from);
     exchangeRate.setDate(date);
     exchangeRate.setRate(rate);
 
