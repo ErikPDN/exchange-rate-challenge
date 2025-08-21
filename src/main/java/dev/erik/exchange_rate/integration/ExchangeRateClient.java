@@ -1,6 +1,7 @@
 package dev.erik.exchange_rate.integration;
 
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.time.LocalDate;
 import java.util.Map;
 
@@ -31,9 +32,11 @@ public class ExchangeRateClient {
       .bodyToMono(Map.class)
       .block();
 
-    BigDecimal rate = new BigDecimal(
-      ((Map<String, Object>) response.get("rates")).get(to).toString()
-    );
+    Map<String, Object> rates = (Map<String, Object>) response.get("rates");
+
+    BigDecimal fromRate = new BigDecimal(rates.get(from).toString());
+    BigDecimal toRate = new BigDecimal(rates.get(to).toString());
+    BigDecimal rate = toRate.divide(fromRate, 6, RoundingMode.HALF_UP);
 
     ExchangeRate exchangeRate = new ExchangeRate();
     exchangeRate.setToCurrency(to);
